@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global E-commerce Store - East US</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .region-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+            z-index: 1000;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .server-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .server-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .server-card h4 {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .server-card p {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .product-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .product-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .health-check {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .timestamp {
+            text-align: center;
+            color: #999;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+        
+        .architecture-info {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        
+        .architecture-info h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .architecture-info ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+        
+        .architecture-info li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="region-badge">
+        🌍 EAST US REGION
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Global E-commerce Store</h1>
+            <p>Multi-Region High Availability Demo</p>
+        </div>
+        
+        <div class="health-check">
+            ✅ Service Healthy - Application Running Normally
+        </div>
+        
+        <div class="info-box">
+            <h3>📊 Deployment Information</h3>
+            <p>This is a demonstration of a globally distributed e-commerce application using Azure Front Door for intelligent load balancing and automatic failover.</p>
+        </div>
+        
+        <div class="server-info">
+            <div class="server-card">
+                <h4>SERVING REGION</h4>
+                <p>🇺🇸 East US</p>
+            </div>
+            <div class="server-card">
+                <h4>DATA CENTER</h4>
+                <p>Virginia, USA</p>
+            </div>
+            <div class="server-card">
+                <h4>LATENCY ZONE</h4>
+                <p>Americas</p>
+            </div>
+            <div class="server-card">
+                <h4>STATUS</h4>
+                <p>✅ Online</p>
+            </div>
+        </div>
+        
+        <h2 style="margin-bottom: 20px; color: #333;">Featured Products</h2>
+        
+        <div class="products">
+            <div class="product-card">
+                <div class="product-image">💻</div>
+                <h3>Premium Laptop</h3>
+                <p>High-performance laptop with latest specs, perfect for work and gaming.</p>
+                <div class="product-price">$1,299.99</div>
+                <button class="btn" onclick="addToCart('Laptop')">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <h3>Smartphone Pro</h3>
+                <p>Latest flagship smartphone with amazing camera and performance.</p>
+                <div class="product-price">$999.99</div>
+                <button class="btn" onclick="addToCart('Smartphone')">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🎧</div>
+                <h3>Wireless Headphones</h3>
+                <p>Premium noise-canceling headphones with superior sound quality.</p>
+                <div class="product-price">$349.99</div>
+                <button class="btn" onclick="addToCart('Headphones')">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">⌚</div>
+                <h3>Smart Watch</h3>
+                <p>Fitness tracker and smartwatch with health monitoring features.</p>
+                <div class="product-price">$399.99</div>
+                <button class="btn" onclick="addToCart('Smart Watch')">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">📷</div>
+                <h3>Digital Camera</h3>
+                <p>Professional DSLR camera for stunning photography.</p>
+                <div class="product-price">$1,499.99</div>
+                <button class="btn" onclick="addToCart('Camera')">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🎮</div>
+                <h3>Gaming Console</h3>
+                <p>Next-gen gaming console with 4K graphics and exclusive titles.</p>
+                <div class="product-price">$499.99</div>
+                <button class="btn" onclick="addToCart('Gaming Console')">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="architecture-info">
+            <h3>🏗️ Architecture Highlights</h3>
+            <ul>
+                <li>Multi-region deployment across East US, West Europe, and Southeast Asia</li>
+                <li>Azure Front Door for global load balancing and automatic failover</li>
+                <li>Health probes monitoring all regions every 30 seconds</li>
+                <li>Latency-based routing to serve users from nearest region</li>
+                <li>99.9%+ availability with automatic traffic rerouting</li>
+            </ul>
+        </div>
+        
+        <div class="timestamp">
+            <p>Page loaded: <span id="timestamp"></span></p>
+            <p>Served from: Azure App Service - East US Region</p>
+        </div>
+    </div>
+    
+    <script>
+        // Display current timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Simulate add to cart functionality
+        function addToCart(productName) {
+            alert(`✅ ${productName} added to cart!\n\nServed from: East US Region\n\nIn a production environment, this would:\n- Update shopping cart\n- Sync across regions\n- Store in distributed database`);
+        }
+        
+        // Display performance information
+        window.addEventListener('load', function() {
+            const loadTime = window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart;
+            console.log(`Page load time: ${loadTime}ms`);
+            console.log('Region: East US');
+            console.log('This page is being served from the East US region');
+        });
+    </script>
+</body>
+</html>
